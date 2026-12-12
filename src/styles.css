@@ -191,59 +191,147 @@
 }
 .rental-hero-environment { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
 .rental-hero-photo {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 42% center;
-  opacity: 0.95;
-  animation: hero-network-drift 24s ease-in-out infinite alternate;
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 42% center;
+  opacity: 0.32; mix-blend-mode: screen;
+  animation: hero-network-drift 30s ease-in-out infinite alternate;
   will-change: transform;
 }
 .rental-hero-shade {
   position: absolute; inset: 0;
-  background: linear-gradient(90deg, oklch(0.145 0.019 170 / 0.66) 0%, oklch(0.18 0.04 164 / 0.32) 42%, oklch(0.2 0.04 162 / 0.08) 100%), linear-gradient(0deg, var(--hero-ink), transparent 32%);
+  background:
+    radial-gradient(120% 90% at 78% 40%, oklch(0.27 0.06 166 / 0.55), transparent 60%),
+    linear-gradient(90deg, var(--hero-ink) 0%, oklch(0.16 0.03 168 / 0.82) 38%, oklch(0.18 0.04 165 / 0.35) 100%);
+}
+.rental-hero-aurora {
+  position: absolute; border-radius: 9999px; pointer-events: none;
+  will-change: transform;
+}
+.rental-hero-aurora-a {
+  width: 60rem; height: 60rem; right: -18rem; top: -26rem;
+  background: radial-gradient(closest-side, oklch(0.62 0.13 166 / 0.32), transparent 70%);
+  animation: hero-aurora-a 22s ease-in-out infinite alternate;
+}
+.rental-hero-aurora-b {
+  width: 46rem; height: 46rem; left: -14rem; bottom: -30rem;
+  background: radial-gradient(closest-side, oklch(0.55 0.1 180 / 0.26), transparent 70%);
+  animation: hero-aurora-b 26s ease-in-out infinite alternate;
 }
 .rental-hero-architecture {
-  position: absolute; inset: -30% -10%;
+  position: absolute; inset: auto -10% -35% -10%; height: 85%;
   background-image: linear-gradient(var(--hero-grid) 1px, transparent 1px), linear-gradient(90deg, var(--hero-grid) 1px, transparent 1px);
-  background-size: 100px 100px;
-  transform: perspective(800px) rotateX(30deg) rotateZ(-12deg);
-  mask-image: linear-gradient(110deg, transparent 20%, oklch(1 0 0 / 0.6) 80%);
-  opacity: 0.4;
-  animation: hero-grid-drift 32s ease-in-out infinite alternate;
+  background-size: 72px 72px;
+  transform: perspective(900px) rotateX(62deg);
+  transform-origin: center top;
+  mask-image: linear-gradient(180deg, transparent 0%, oklch(1 0 0 / 0.9) 45%, transparent 100%);
+  opacity: 0.55;
+  animation: hero-grid-drift 18s linear infinite;
 }
 .rental-hero-light {
-  position: absolute; inset: -50%;
-  background: linear-gradient(120deg, transparent 35%, var(--hero-ambient) 49%, transparent 62%);
-  transform: translateX(8%);
-  opacity: 0.65;
-  transition: opacity 1.2s ease, transform 1.8s ease;
-  animation: hero-light-drift 20s ease-in-out infinite alternate;
+  position: absolute; inset: -40%;
+  background: conic-gradient(from 200deg at 70% 20%, transparent 0deg, var(--hero-ambient) 18deg, transparent 40deg, transparent 300deg, oklch(0.7 0.1 166 / 0.1) 320deg, transparent 340deg);
+  opacity: 0.6;
+  transition: opacity 1.2s ease;
+  animation: hero-light-drift 24s ease-in-out infinite alternate;
 }
-.rental-hero[data-journey-stage="verify"] .rental-hero-light { opacity: 1; }
+.rental-hero[data-journey-stage="verify"] .rental-hero-light { opacity: 0.95; }
 .rental-hero[data-journey-stage="connect"] .rental-hero-light { opacity: 0.5; }
-.rental-hero[data-journey-stage="rent"] .rental-hero-light { opacity: 0.85; }
+.rental-hero[data-journey-stage="rent"] .rental-hero-light { opacity: 0.8; }
+.rental-hero-particles { position: absolute; inset: 0; }
+.rental-hero-particles span {
+  position: absolute; bottom: -10px; width: 3px; height: 3px; border-radius: 9999px;
+  background: oklch(0.85 0.1 166 / 0.7);
+  box-shadow: 0 0 8px oklch(0.75 0.12 166 / 0.6);
+  animation: hero-particle 18s linear infinite;
+}
+.rental-hero-particles span:nth-child(3n) { width: 2px; height: 2px; opacity: 0.6; }
+.rental-hero-vignette {
+  position: absolute; inset: 0;
+  background: linear-gradient(0deg, var(--hero-ink), transparent 22%), linear-gradient(180deg, oklch(0.145 0.019 170 / 0.6), transparent 18%);
+}
+.rental-hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  padding: 0.4rem 0.85rem 0.4rem 0.6rem; border-radius: 9999px;
+  border: 1px solid oklch(0.78 0.095 166 / 0.28);
+  background: oklch(0.3 0.05 166 / 0.35);
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  color: oklch(0.88 0.08 166);
+}
+.rental-hero-eyebrow-dot {
+  width: 0.45rem; height: 0.45rem; border-radius: 9999px; background: var(--hero-emerald);
+  box-shadow: 0 0 0 0 oklch(0.7 0.115 166 / 0.6);
+  animation: hero-pulse 2.4s ease-out infinite;
+}
+.rental-hero-title-accent {
+  display: block;
+  background: linear-gradient(100deg, oklch(0.9 0.08 160), var(--hero-emerald) 55%, oklch(0.8 0.1 190));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.rental-hero-proof { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+.rental-hero-proof li { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.85rem; color: oklch(0.98 0.009 150 / 0.8); }
+.rental-hero-proof svg { width: 1rem; height: 1rem; color: var(--hero-emerald); }
+.rental-hero-search button { transition: transform 200ms ease, box-shadow 200ms ease, background-color 200ms ease; }
+.rental-hero-search button:hover { transform: translateY(-1px); }
+.rental-hero-search button:active { transform: translateY(0) scale(0.99); }
+.rental-hero-search select, .rental-hero-search input { transition: border-color 200ms ease, box-shadow 200ms ease; }
+.rental-hero-search select:focus, .rental-hero-search input:focus { border-color: oklch(0.5 0.11 166); box-shadow: 0 0 0 4px oklch(0.7 0.115 166 / 0.18); }
 .rental-hero-content { position: relative; }
 .rental-hero[data-background-paused="true"] .rental-hero-environment * { animation-play-state: paused; }
 .rental-hero-content h1 { text-wrap: balance; }
 .rental-hero-title {
-  font-size: clamp(1.875rem, 3.3vw, 2.75rem);
-  line-height: 1.18;
-  letter-spacing: -0.025em;
+  font-size: clamp(2.25rem, 4.6vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
 }
 .rental-hero-search { border: 1px solid var(--hero-grid); box-shadow: var(--hero-shadow); }
-.rental-journey { perspective: 1400px; animation: hero-journey-enter 900ms cubic-bezier(0.2,0.8,0.2,1) both; }
+.rental-journey {
+  --tilt-x: 0; --tilt-y: 0;
+  perspective: 1600px;
+  animation: hero-journey-enter 1000ms cubic-bezier(0.2,0.8,0.2,1) both;
+}
+.rental-journey::before {
+  content: ""; position: absolute; inset: 8% 4% -4%; z-index: -1; border-radius: 2rem;
+  background: radial-gradient(closest-side, oklch(0.62 0.13 166 / 0.45), transparent);
+  filter: blur(24px);
+}
 .rental-journey-frame {
-  box-shadow: var(--hero-shadow), 0 0 0 1px var(--hero-grid);
-  transform: rotateY(-2deg) rotateX(1deg);
-  transition: transform 700ms cubic-bezier(0.2,0.8,0.2,1);
+  position: relative;
+  box-shadow: 0 50px 100px -30px oklch(0.06 0.02 166 / 0.8), 0 0 0 1px oklch(0.78 0.095 166 / 0.22), inset 0 1px 0 oklch(1 0 0 / 0.6);
+  transform: rotateY(calc(-3deg + var(--tilt-x) * 4deg)) rotateX(calc(2deg - var(--tilt-y) * 3deg));
+  transform-style: preserve-3d;
+  transition: transform 600ms cubic-bezier(0.2,0.8,0.2,1);
   --accent: oklch(0.5 0.11 166);
   --accent-foreground: var(--hero-pearl);
   --accent-soft: oklch(0.95 0.03 166);
 }
-.rental-journey-frame:hover { transform: rotateY(0deg) rotateX(0deg); }
+.journey-float {
+  position: absolute; z-index: 2; display: flex; align-items: center; gap: 0.6rem;
+  padding: 0.65rem 0.9rem; border-radius: 0.9rem;
+  background: oklch(0.99 0.005 150 / 0.96); color: oklch(0.2 0.03 166);
+  box-shadow: 0 24px 48px -18px oklch(0.06 0.02 166 / 0.7), 0 0 0 1px oklch(0.78 0.095 166 / 0.25);
+  transition: transform 600ms cubic-bezier(0.2,0.8,0.2,1), opacity 500ms ease;
+  pointer-events: none;
+}
+.journey-float svg { color: oklch(0.5 0.11 166); flex-shrink: 0; }
+.journey-float strong { display: block; font-size: 0.75rem; }
+.journey-float small { display: block; font-size: 0.65rem; color: oklch(0.45 0.02 166); }
+.journey-float-a { left: -2.25rem; top: 5.5rem; transform: translate(calc(var(--tilt-x) * -14px), calc(var(--tilt-y) * -10px)); animation: journey-float 6s ease-in-out infinite alternate; }
+.journey-float-b { right: -1.75rem; bottom: 7.5rem; transform: translate(calc(var(--tilt-x) * 16px), calc(var(--tilt-y) * 12px)); animation: journey-float 7s 1s ease-in-out infinite alternate-reverse; }
+.rental-journey:not([data-active-stage="verify"]):not([data-active-stage="rent"]) .journey-float-a { opacity: 0.92; }
+.rental-journey[data-active-stage="verify"] .journey-float-a,
+.rental-journey[data-active-stage="rent"] .journey-float-b { box-shadow: 0 24px 48px -18px oklch(0.06 0.02 166 / 0.7), 0 0 0 2px oklch(0.7 0.115 166 / 0.7); }
+.journey-map { position: relative; height: 0; }
+.journey-pin {
+  position: absolute; z-index: 3; width: 0.7rem; height: 0.7rem; margin-top: 7rem; border-radius: 9999px;
+  background: oklch(0.5 0.11 166); border: 2px solid oklch(1 0 0);
+  box-shadow: 0 0 0 0 oklch(0.5 0.11 166 / 0.5);
+  animation: journey-pin-drop 700ms cubic-bezier(0.3,1.4,0.5,1) both, hero-pulse 2.4s 700ms ease-out infinite;
+  display: none;
+}
+.rental-journey [data-stage="discover"] article img { transition: transform 900ms cubic-bezier(0.2,0.8,0.2,1); }
+.rental-journey [data-stage="discover"] article:hover img { transform: scale(1.06); }
+.rental-journey [data-stage="discover"] article { transition: transform 300ms ease; }
+.rental-journey [data-stage="discover"] article:hover { transform: translateY(-3px); }
 .rental-journey .journey-stage { animation: cinematic-stage-enter 650ms cubic-bezier(0.2,0.8,0.2,1) both; }
 .rental-journey [data-stage="discover"] article {
   box-shadow: var(--hero-surface-shadow);
@@ -269,8 +357,14 @@
   50% { transform: scale(1.07) translate(0.5%, -0.5%); }
   100% { transform: scale(1.1) translate(-1%, 0.5%); }
 }
-@keyframes hero-grid-drift { to { transform: perspective(800px) rotateX(30deg) rotateZ(-12deg) translateY(25px); } }
-@keyframes hero-light-drift { to { transform: translateX(-8%) rotate(-6deg); } }
+@keyframes hero-grid-drift { from { background-position: 0 0; } to { background-position: 0 72px; } }
+@keyframes hero-light-drift { from { transform: rotate(-4deg); } to { transform: rotate(6deg); } }
+@keyframes hero-aurora-a { to { transform: translate(-6rem, 4rem) scale(1.1); } }
+@keyframes hero-aurora-b { to { transform: translate(8rem, -3rem) scale(1.15); } }
+@keyframes hero-particle { 0% { transform: translateY(0); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 0.8; } 100% { transform: translateY(-110vh) translateX(30px); opacity: 0; } }
+@keyframes hero-pulse { 0% { box-shadow: 0 0 0 0 oklch(0.7 0.115 166 / 0.55); } 100% { box-shadow: 0 0 0 10px oklch(0.7 0.115 166 / 0); } }
+@keyframes journey-float { from { translate: 0 0; } to { translate: 0 -8px; } }
+@keyframes journey-pin-drop { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes hero-journey-enter { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes cinematic-stage-enter { from { opacity: 0; transform: translateY(12px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
 @keyframes rental-card-emerge { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
@@ -278,14 +372,16 @@
 @keyframes agreement-complete { from { opacity: 0; transform: translateY(12px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
 @media (max-width: 639px) {
   .rental-journey-frame { transform: none; }
-  .rental-hero-photo { object-position: 30% center; opacity: 0.8; }
-  .rental-hero-architecture { opacity: 0.2; }
+  .rental-hero-photo { object-position: 30% center; }
+  .rental-hero-architecture { opacity: 0.3; }
+  .journey-float { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .rental-hero *, .rental-hero *::after { animation: none !important; transition: none !important; }
   .hero-motion-control { display: none; }
   .rental-journey-frame { transform: none; }
   .rental-journey [data-stage="verify"] section::after { display: none; }
+  .rental-hero-particles { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .journey-stage, .journey-progress { animation: none; }

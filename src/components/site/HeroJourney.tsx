@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import {
   BadgeCheck,
   CalendarCheck,
@@ -54,6 +54,11 @@ function DiscoverStage() {
           <h3 className="mt-0.5 text-sm font-bold">Rentals in Addis Ababa</h3>
         </div>
         <span className="text-xs font-semibold text-accent">128 results</span>
+      </div>
+      <div className="journey-map" aria-hidden="true">
+        <span className="journey-pin" style={{ left: "18%", top: "38%" }} />
+        <span className="journey-pin" style={{ left: "52%", top: "62%", animationDelay: "160ms" }} />
+        <span className="journey-pin" style={{ left: "78%", top: "30%", animationDelay: "320ms" }} />
       </div>
       <div className="grid flex-1 grid-cols-3 gap-2.5 sm:gap-3">
         {listings.map(({ image, icon: Icon, kind, title, price }) => (
@@ -206,10 +211,23 @@ export function HeroJourney({ onStageChange }: { onStageChange?: (stage: string)
     setPaused(true);
   };
   const ActiveStage = stageComponents[active] ?? DiscoverStage;
+  const rootRef = useRef<HTMLDivElement>(null);
+  const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    if (reducedMotion || event.pointerType !== "mouse" || !rootRef.current) return;
+    const rect = rootRef.current.getBoundingClientRect();
+    rootRef.current.style.setProperty("--tilt-x", `${((event.clientX - rect.left) / rect.width - 0.5) * 2}`);
+    rootRef.current.style.setProperty("--tilt-y", `${((event.clientY - rect.top) / rect.height - 0.5) * 2}`);
+  };
+  const onPointerLeave = () => {
+    rootRef.current?.style.setProperty("--tilt-x", "0");
+    rootRef.current?.style.setProperty("--tilt-y", "0");
+  };
 
   return (
-    <div className="rental-journey min-w-0" role="region" aria-label="How renting with FaydaRent works" data-active-stage={stages[active]?.label.toLowerCase()}>
+    <div ref={rootRef} onPointerMove={onPointerMove} onPointerLeave={onPointerLeave} className="rental-journey relative min-w-0" role="region" aria-label="How renting with FaydaRent works" data-active-stage={stages[active]?.label.toLowerCase()}>
       <p className="sr-only" aria-live="polite">Current demonstration stage: {stages[active]?.label}</p>
+      <div className="journey-float journey-float-a" aria-hidden="true"><ShieldCheck className="h-4 w-4" /><span><strong>ID verified</strong><small>Fayda identity check</small></span></div>
+      <div className="journey-float journey-float-b" aria-hidden="true"><CheckCircle2 className="h-4 w-4" /><span><strong>Agreement signed</strong><small>QR-verifiable contract</small></span></div>
       <div className="rental-journey-frame overflow-hidden rounded-2xl border border-primary-foreground/15 bg-card text-card-foreground shadow-lift">
         <header className="flex items-center gap-3 border-b border-border px-4 py-3 sm:px-5">
           <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground"><KeyRound className="h-4 w-4" /></span>

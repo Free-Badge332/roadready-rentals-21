@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowRight, Search } from "lucide-react";
+import { ArrowRight, BadgeCheck, FileCheck2, Search, ShieldCheck } from "lucide-react";
 import { PageShell } from "@/components/site/PageShell";
 import { HeroJourney } from "@/components/site/HeroJourney";
 import { ListingCard } from "@/components/site/ListingCard";
@@ -198,16 +198,23 @@ function Hero() {
       <div className="rental-hero-environment" aria-hidden="true">
         <img src={heroPhoto.url} alt="" width={1366} height={768} className="rental-hero-photo" fetchPriority="high" data-testid="hero-background" />
         <div className="rental-hero-shade" />
+        <div className="rental-hero-aurora rental-hero-aurora-a" />
+        <div className="rental-hero-aurora rental-hero-aurora-b" />
+        <div className="rental-hero-architecture" />
         <div className="rental-hero-light" />
+        <div className="rental-hero-particles">
+          {Array.from({ length: 14 }, (_, i) => <span key={i} style={{ left: `${(i * 37) % 100}%`, animationDelay: `${-i * 1.7}s`, animationDuration: `${16 + (i % 5) * 3}s` }} />)}
+        </div>
+        <div className="rental-hero-vignette" />
       </div>
-      <div className="container-page rental-hero-content py-12 sm:py-16 lg:py-20">
+      <div className="container-page rental-hero-content py-14 sm:py-20 lg:py-24">
         <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12 xl:gap-16">
           <div className="min-w-0">
-            <p className="text-xs font-semibold uppercase tracking-widest text-accent">{lang === "am" ? "በኢትዮጵያ በእምነት ይከራዩ" : "Trust-first renting in Ethiopia"}</p>
-            <h1 className="rental-hero-title mt-4 max-w-xl font-bold">
-              {lang === "am" ? "ያግኙ። ያረጋግጡ። በእምነት ይከራዩ።" : "Find. Verify. Rent with Confidence."}
+            <p className="rental-hero-eyebrow"><span className="rental-hero-eyebrow-dot" />{lang === "am" ? "በኢትዮጵያ በእምነት ይከራዩ" : "Trust-first renting in Ethiopia"}</p>
+            <h1 className="rental-hero-title mt-5 max-w-2xl font-bold">
+              {lang === "am" ? "ያግኙ። ያረጋግጡ። በእምነት ይከራዩ።" : <>Find. Verify. <span className="rental-hero-title-accent">Rent with confidence.</span></>}
             </h1>
-            <p className="mt-4 max-w-xl text-sm leading-relaxed text-primary-foreground/80 sm:text-base">
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-primary-foreground/75 sm:text-lg">
               {lang === "am" ? "የኪራይ እድሎችን ያግኙ፣ ከተረጋገጡ ባለቤቶች ጋር ይገናኙ፣ የኪራይ ጉዞዎንም በአንድ የታመነ መድረክ ያስተዳድሩ።" : "Discover rental opportunities, connect with verified owners, and manage your rental journey in one trusted platform."}
             </p>
             <form
@@ -266,7 +273,12 @@ function Hero() {
                 <Button asChild variant="outline" size="lg" className="h-11 flex-1"><Link to="/list-property">{lang === "am" ? "ንብረት ያስመዝግቡ" : "List Your Property"}</Link></Button>
               </div>
             </form>
-            <p className="mt-4 text-xs text-primary-foreground/60">FaydaRent is not endorsed by the National ID Program.</p>
+            <ul className="rental-hero-proof mt-6" aria-label="Why renters trust FaydaRent">
+              <li><ShieldCheck aria-hidden="true" /> {lang === "am" ? "የተረጋገጡ ባለቤቶች" : "ID-verified owners"}</li>
+              <li><FileCheck2 aria-hidden="true" /> {lang === "am" ? "ዲጂታል ውሎች" : "Digital agreements"}</li>
+              <li><BadgeCheck aria-hidden="true" /> {lang === "am" ? "ግልጽ ዋጋ" : "Upfront pricing"}</li>
+            </ul>
+            <p className="mt-5 text-xs text-primary-foreground/60">FaydaRent is not endorsed by the National ID Program.</p>
             <button type="button" className="hero-motion-control mt-3 rounded-md border border-primary-foreground/20 px-3 py-1.5 text-xs text-primary-foreground/75" aria-pressed={backgroundPaused} onClick={() => setBackgroundPaused((paused) => !paused)}>
               {backgroundPaused ? "Play background motion" : "Pause background motion"}
             </button>
